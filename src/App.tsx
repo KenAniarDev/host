@@ -7,17 +7,12 @@ function App() {
 
   const Remote = lazy(
     // @ts-expect-error
-    async () => import("remote/remote-app"),
+    async () => import("remote/Send"),
   );
 
   const Remote1 = lazy(
     // @ts-expect-error
-    async () => import("remote1/Send"),
-  );
-
-  const Remote2 = lazy(
-    // @ts-expect-error
-    async () => import("remote2/NewPawn"),
+    async () => import("remote1/NewPawn"),
   );
 
   return (
@@ -51,20 +46,6 @@ function App() {
       >
         <Suspense fallback={<div>Loading...</div>}>
           <Remote1 />
-        </Suspense>
-      </RemoteErrorBoundary>
-
-      <RemoteErrorBoundary
-        fallback={
-          <div style={{ padding: "20px", border: "2px solid red" }}>
-            <h3>🚨 Oops! Something went wrong</h3>
-            <p>Cannot load the remote 1 application.</p>
-            <button onClick={() => window.location.reload()}>Try Again</button>
-          </div>
-        }
-      >
-        <Suspense fallback={<div>Loading...</div>}>
-          <Remote2 />
         </Suspense>
       </RemoteErrorBoundary>
     </>
