@@ -7,7 +7,7 @@ import path from "path";
 
 export default defineConfig(({ mode }) => {
   const loadedEnv = loadEnv(mode, process.cwd(), "");
-  const env = loadedEnv.VITE_ENVIRONTMENT || mode;
+  const env = loadedEnv.VITE_ENVIRONMENT || mode;
 
   console.log(`Loading config for environment: ${env}`);
 
@@ -39,11 +39,20 @@ export default defineConfig(({ mode }) => {
   return {
     build: {
       target: "chrome89",
+      rollupOptions: {
+        external: ["remote/Send", "remote1/NewPawn"], // Add this
+      },
     },
     plugins: [
       federation({
         name: "host",
         remotes,
+        shared: {
+          react: {
+            requiredVersion: dependencies.react,
+            singleton: true,
+          },
+        },
         dts: false,
       }),
       react(),

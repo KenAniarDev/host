@@ -10,7 +10,7 @@ const configs: Record<string, RemotesConfig> = {
   production: prodConfig,
 };
 
-const mode = process.env.VITE_ENVIRONTMENT || "development";
+const mode = import.meta.env.VITE_ENVIRONMENT || "development";
 const config: RemotesConfig = configs[mode];
 
 export const getServices = (): ServiceConfig[] => {

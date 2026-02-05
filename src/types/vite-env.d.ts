@@ -1,5 +1,5 @@
 interface ImportMetaEnv {
-  readonly VITE_ENVIRONTMENT: string;
+  readonly VITE_ENVIRONMENT: string;
   // add more env variables here
 }
 
