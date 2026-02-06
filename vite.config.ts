@@ -34,14 +34,17 @@ export default defineConfig(({ mode }) => {
     {} as Record<string, any>,
   );
 
+  const remoteModules = remoteConfig.services.map(
+    (s) => s.app + "/" + s.module,
+  );
+
   console.log("Loaded remotes:", remotes);
+  console.log("Loaded remoteModules:", remoteModules);
 
   return {
     build: {
       target: "chrome89",
-      rollupOptions: {
-        external: ["remote/Send", "remote1/NewPawn"], // Add this
-      },
+      external: [...remoteModules],
     },
     plugins: [
       federation({

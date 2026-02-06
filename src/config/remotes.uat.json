@@ -1,12 +1,12 @@
 {
   "remotes": {
-    "remoteApp": {
-      "url": "http://localhost:5001/remoteEntry.js",
-      "name": "remoteApp"
+    "remote": {
+      "url": "http://localhost:4174/remoteEntry.js",
+      "name": "remote"
     },
-    "remoteApp1": {
-      "url": "http://localhost:5002/remoteEntry.js",
-      "name": "remoteApp1"
+    "remote1": {
+      "url": "http://localhost:4175/remoteEntry.js",
+      "name": "remote1"
     }
   },
   "services": [
@@ -16,7 +16,7 @@
       "description": "Send money to family and friends quickly and securely",
       "icon": "📤",
       "color": "#1976d2",
-      "app": "remoteApp",
+      "app": "remote",
       "module": "Send"
     },
     {
@@ -25,7 +25,7 @@
       "description": "Receive money from anywhere in the world",
       "icon": "📥",
       "color": "#2e7d32",
-      "app": "remoteApp",
+      "app": "remote",
       "module": "Receive"
     },
     {
@@ -34,7 +34,7 @@
       "description": "Start a new pawn transaction with ease",
       "icon": "💎",
       "color": "#ed6c02",
-      "app": "remoteApp1",
+      "app": "remote1",
       "module": "NewPawn"
     }
   ]
