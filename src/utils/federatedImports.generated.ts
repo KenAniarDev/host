@@ -11,13 +11,10 @@ interface FederatedModules {
 
 export const federatedModules: FederatedModules = {
   remote: {
-    // @ts-expect-error
     Send: () => import("remote/Send"),
-    // @ts-expect-error
     Receive: () => import("remote/Receive"),
   },
   remote1: {
-    // @ts-expect-error
     NewPawn: () => import("remote1/NewPawn"),
   },
 };

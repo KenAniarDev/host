@@ -46,6 +46,14 @@ export default defineConfig(({ mode }) => {
       target: "chrome89",
       external: [...remoteModules],
     },
+    server: {
+      port: 4173,
+      strictPort: true,
+    },
+    preview: {
+      port: 4173,
+      strictPort: true,
+    },
     plugins: [
       federation({
         name: "host",

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./App.css";
 import { getServices } from "./config/remotesConfig";
 import { getFederatedLoader } from "./utils/federatedImports.generated";
 import { RemoteComponentLoader } from "./components/RemoteComponentLoader";
@@ -18,7 +17,9 @@ function App() {
 
   return (
     <>
-      <h1>Host Application</h1>
+      <div className="bg-primary-100 p-4 mb-4">
+        <h1 className="text-4xl text-primary-500">Host Application</h1>
+      </div>
       {services.map((service) => (
         <li key={service.id}>
           {service.app} - {service.module}{" "}
