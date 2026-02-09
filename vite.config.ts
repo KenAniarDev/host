@@ -68,5 +68,10 @@ export default defineConfig(({ mode }) => {
       }),
       react(),
     ],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+    },
   };
 });

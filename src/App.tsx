@@ -2,6 +2,7 @@ import { useState } from "react";
 import { getServices } from "./config/remotesConfig";
 import { getFederatedLoader } from "./utils/federatedImports.generated";
 import { RemoteComponentLoader } from "./components/RemoteComponentLoader";
+import { Button } from "@/components/ui/button";
 
 type Service = {
   remote: string;
@@ -17,6 +18,7 @@ function App() {
 
   return (
     <>
+      <Button>test</Button>
       <div className="bg-primary-100 p-4 mb-4">
         <h1 className="text-4xl text-primary-500">Host Application</h1>
       </div>
