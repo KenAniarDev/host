@@ -1,9 +1,5 @@
-export interface RemoteApp {
-  url: string;
-  name: string;
-}
-
-export interface ServiceConfig {
+// types/remotes.ts
+export interface ComponentConfig {
   id: string;
   title: string;
   description: string;
@@ -11,9 +7,19 @@ export interface ServiceConfig {
   color: string;
   app: string;
   module: string;
+  isEnabled: boolean;
 }
 
-export interface RemotesConfig {
-  remotes: Record<string, RemoteApp>;
-  services: ServiceConfig[];
+export interface RemoteConfig {
+  url: string;
+  name: string;
+  components: ComponentConfig[];
+}
+
+export interface RemoteEntry {
+  type: string;
+  name: string;
+  entry: string;
+  entryGlobalName: string;
+  shareScope: string;
 }
