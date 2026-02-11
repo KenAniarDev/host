@@ -1,5 +1,5 @@
 // Auto-generated file - DO NOT EDIT
-// Generated from remotes config files
+// Generated from remotes config API on 2026-02-11T08:24:07.659Z
 
 export type FederatedModule = () => Promise<any>;
 
@@ -10,12 +10,15 @@ interface FederatedModules {
 }
 
 export const federatedModules: FederatedModules = {
-  remote: {
+  "remote": {
     Send: () => import("remote/Send"),
     Receive: () => import("remote/Receive"),
   },
-  remote1: {
+  "remote1": {
     NewPawn: () => import("remote1/NewPawn"),
+  },
+  "remote-2": {
+    Insurance: () => import("remote-2/Insurance"),
   },
 };
 

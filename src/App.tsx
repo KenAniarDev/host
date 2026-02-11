@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getFederatedLoader } from "./utils/federatedImports.generated";
+import { getFederatedLoader } from "./scripts/federatedImports.generated";
 import { RemoteComponentLoader } from "./components/RemoteComponentLoader";
 import { Button } from "@/components/ui/button";
 import type { RemoteConfig, ComponentConfig } from "./types/remotes";
@@ -71,6 +71,7 @@ function App() {
       ))}
       {componentKey.remote}/{componentKey.module}:
       <RemoteComponentLoader
+        key={`${componentKey.remote}/${componentKey.module}`}
         moduleName={componentKey.module}
         loader={getFederatedLoader(componentKey.remote, componentKey.module)}
       />
