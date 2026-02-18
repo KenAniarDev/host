@@ -1,22 +1,13 @@
-"use client";
-
 import * as React from "react";
 import {
   ArrowUpCircleIcon,
-  BarChartIcon,
   CameraIcon,
-  ClipboardListIcon,
   DatabaseIcon,
-  FileCodeIcon,
-  FileIcon,
-  FileTextIcon,
-  FolderIcon,
   HelpCircleIcon,
   LayoutDashboardIcon,
   ListIcon,
   SearchIcon,
   SettingsIcon,
-  UsersIcon,
 } from "lucide-react";
 
 import { NavDocuments } from "@/components/nav-documents";
@@ -51,57 +42,12 @@ const data = {
       url: "/services",
       icon: ListIcon,
     },
-    {
-      title: "Analytics",
-      url: "/analytics",
-      icon: BarChartIcon,
-    },
-    {
-      title: "Projects",
-      url: "/projects",
-      icon: FolderIcon,
-    },
-    {
-      title: "Team",
-      url: "/team",
-      icon: UsersIcon,
-    },
   ],
   navClouds: [
     {
       title: "Capture",
       icon: CameraIcon,
       isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: FileTextIcon,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: FileCodeIcon,
       url: "#",
       items: [
         {
@@ -138,16 +84,6 @@ const data = {
       url: "#",
       icon: DatabaseIcon,
     },
-    {
-      name: "Reports",
-      url: "#",
-      icon: ClipboardListIcon,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: FileIcon,
-    },
   ],
 };
 
@@ -163,7 +99,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             >
               <NavLink to="/">
                 <ArrowUpCircleIcon className="h-5 w-5" />
-                <span className="text-base font-semibold">Acme Inc.</span>
+                <span className="text-base font-semibold">Service Hub</span>
               </NavLink>
             </SidebarMenuButton>
           </SidebarMenuItem>

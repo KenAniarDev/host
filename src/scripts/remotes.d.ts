@@ -1,5 +1,5 @@
 // Auto-generated file - DO NOT EDIT
-// Generated from remotes config API on 2026-02-18T05:18:52.045Z
+// Generated from remotes config API on 2026-02-18T08:02:42.952Z
 
 type RemoteProps = {
   title?: string;
