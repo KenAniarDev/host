@@ -14,7 +14,6 @@ const ServiceLoaderPage = () => {
 
   return (
     <div className="p-4">
-      <p>{moduleId}</p>
       <RemoteComponentLoader key={`${moduleId}`} moduleId={moduleId} />
     </div>
   );
