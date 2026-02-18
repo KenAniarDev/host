@@ -1,5 +1,5 @@
 // Auto-generated file - DO NOT EDIT
-// Generated from remotes config API on 2026-02-11T08:24:07.659Z
+// Generated from remotes config API on 2026-02-13T08:45:01.431Z
 
 export type FederatedModule = () => Promise<any>;
 
@@ -16,9 +16,6 @@ export const federatedModules: FederatedModules = {
   },
   "remote1": {
     NewPawn: () => import("remote1/NewPawn"),
-  },
-  "remote-2": {
-    Insurance: () => import("remote-2/Insurance"),
   },
 };
 

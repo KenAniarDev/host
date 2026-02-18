@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 4173",
-    "build": "tsc && vite build",
+    "dev": "npm run generate:remotes && vite --port 4173",
+    "build": "npm run generate:remotes && tsc && vite build",
     "preview": "vite preview --port 4173",
     "generate:remotes": "tsx ./src/scripts/generate-federated-modules.ts"
   },
