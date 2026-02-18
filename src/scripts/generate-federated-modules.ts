@@ -42,6 +42,14 @@ async function fetchRemoteConfigs(): Promise<RemoteConfig[]> {
   return response.json() as Promise<RemoteConfig[]>;
 }
 
+/** Converts PascalCase or camelCase to kebab-case. e.g. "NewPawn" → "new-pawn" */
+function toKebabCase(str: string): string {
+  return str
+    .replace(/([a-z])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+}
+
 function generateFederatedImports(remotes: RemoteConfig[]): string {
   const enabledRemotes = remotes
     .map((r) => ({
@@ -51,15 +59,13 @@ function generateFederatedImports(remotes: RemoteConfig[]): string {
     .filter((r) => r.components.length > 0);
 
   const moduleEntries = enabledRemotes
-    .map((remote) => {
-      const imports = remote.components
-        .map(
-          (c) => `    ${c.module}: () => import("${remote.name}/${c.module}"),`,
-        )
-        .join("\n");
-
-      return `  "${remote.name}": {\n${imports}\n  },`;
-    })
+    .flatMap((remote) =>
+      remote.components.map((c) => {
+        const id = toKebabCase(c.module);
+        const key = /[^a-z0-9]/.test(id) ? `"${id}"` : id;
+        return `  ${key}: () => import("${remote.name}/${c.module}"),`;
+      }),
+    )
     .join("\n");
 
   return `// Auto-generated file - DO NOT EDIT
@@ -68,23 +74,18 @@ function generateFederatedImports(remotes: RemoteConfig[]): string {
 export type FederatedModule = () => Promise<any>;
 
 interface FederatedModules {
-  [app: string]: {
-    [module: string]: FederatedModule;
-  };
+  [id: string]: FederatedModule;
 }
 
 export const federatedModules: FederatedModules = {
 ${moduleEntries}
 };
 
-export const getFederatedLoader = (
-  app: string,
-  module: string,
-): (() => FederatedModule) => {
-  const loader = federatedModules[app]?.[module];
+export const getFederatedLoader = (id: string): (() => FederatedModule) => {
+  const loader = federatedModules[id];
 
   if (!loader) {
-    throw new Error(\`Federated module \${app}/\${module} not found\`);
+    throw new Error(\`Federated module \${id} not found\`);
   }
 
   return loader;

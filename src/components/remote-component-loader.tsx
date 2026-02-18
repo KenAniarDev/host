@@ -1,11 +1,12 @@
 import { lazy, Suspense, Component } from "react";
 import type { ReactNode, ErrorInfo } from "react";
-import type { FederatedModule } from "../utils/federatedImports.generated";
+import type { FederatedModule } from "@/scripts/federatedImports.generated";
+import { getFederatedLoader } from "@/scripts/federatedImports.generated";
 
 // Error Boundary for catching remote loading errors
 interface ErrorBoundaryProps {
   children: ReactNode;
-  moduleName: string;
+  moduleId: string;
   onRetry?: () => void;
   errorFallback?: ReactNode;
 }
@@ -34,7 +35,7 @@ class RemoteErrorBoundary extends Component<
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error(
-      `Remote module error (${this.props.moduleName}):`,
+      `Remote module error (${this.props.moduleId}):`,
       error,
       errorInfo,
     );
@@ -59,7 +60,7 @@ class RemoteErrorBoundary extends Component<
       // Default error UI
       return (
         <div>
-          Failed to Load {this.props.moduleName}
+          Failed to Load {this.props.moduleId}
           {this.state.error?.message ||
             "The remote application could not be reached."}
           <button onClick={this.handleRetry}>Retry</button>
@@ -79,9 +80,8 @@ const LoadingFallback = ({ message }: { message?: string }) => (
 // Main RemoteComponentLoader props
 interface RemoteComponentLoaderProps {
   /** The lazy-loaded remote component */
-  loader: () => FederatedModule;
   /** Name of the module for error messages */
-  moduleName: string;
+  moduleId: string;
   /** Optional loading message */
   loadingMessage?: string;
   /** Optional props to pass to the remote component */
@@ -101,32 +101,53 @@ interface RemoteComponentLoaderProps {
  * ```tsx
  * <RemoteComponentLoader
  *   loader={() => import("remoteApp/Button")}
- *   moduleName="Remote Button"
+ *   moduleId="Remote Button"
  *   loadingMessage="Loading button component..."
  * />
  * ```
  */
 export function RemoteComponentLoader({
-  loader,
-  moduleName,
+  moduleId,
   loadingMessage,
   componentProps = {},
   errorFallback,
   loadingFallback,
   onRetry,
 }: RemoteComponentLoaderProps) {
+  let loader: () => FederatedModule;
+
+  try {
+    loader = getFederatedLoader(moduleId);
+  } catch (error) {
+    console.error(`Federated module lookup failed (${moduleId}):`, error);
+
+    if (errorFallback) {
+      return <>{errorFallback}</>;
+    }
+
+    return (
+      <div>
+        Failed to Load {moduleId}
+        {error instanceof Error ? error.message : "Module not found."}
+        <button onClick={onRetry ?? (() => window.location.reload())}>
+          Retry
+        </button>
+      </div>
+    );
+  }
+
   const LazyComponent = lazy(() =>
     loader().catch((error) => {
-      console.error(`Failed to load ${moduleName}:`, error);
+      console.error(`Failed to load ${moduleId}:`, error);
       throw new Error(
-        `Remote module "${moduleName}" is not available. Please ensure it's running and accessible.`,
+        `Remote module "${moduleId}" is not available. Please ensure it's running and accessible.`,
       );
     }),
   );
 
   return (
     <RemoteErrorBoundary
-      moduleName={moduleName}
+      moduleId={moduleId}
       onRetry={onRetry}
       errorFallback={errorFallback}
     >
