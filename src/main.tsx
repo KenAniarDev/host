@@ -9,6 +9,7 @@ import ServicesPage from "./pages/services-page.tsx";
 import MainLayout from "@/layouts/main-layout.tsx";
 import NotFoundPage from "@/pages/not-found-page.tsx";
 import ServiceLoaderPage from "./pages/service-loader-page.tsx";
+import TestPage from "./pages/test-page.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -18,6 +19,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:moduleId" element={<ServiceLoaderPage />} />
+          <Route path="/test" element={<TestPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

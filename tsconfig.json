@@ -1,6 +1,7 @@
 {
   "files": [],
   "compilerOptions": {
+    "rootDir": "./src",
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]

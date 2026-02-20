@@ -56,7 +56,7 @@ async function resolveRemotes(
           {
             type: "module" as const,
             name: remote.name,
-            entry: remote.url,
+            entry: `${remote.url}/mf-manifest.json`,
             entryGlobalName: remote.name,
             shareScope: "default",
           },
@@ -99,6 +99,22 @@ export default defineConfig(async ({ mode }) => {
     verbose: isDev,
   });
 
+  const mfConfig = {
+    name: "host",
+    filename: "remoteEntry.js",
+    manifest: true,
+    remotes,
+    shared: {
+      react: {
+        requiredVersion: dependencies.react,
+        singleton: true,
+      },
+    },
+    dts: {
+      consumeTypes: true, // ← fetch and consume types from remotes
+    },
+  };
+
   return {
     build: {
       target: "chrome89",
@@ -113,17 +129,7 @@ export default defineConfig(async ({ mode }) => {
       strictPort: true,
     },
     plugins: [
-      federation({
-        name: "host",
-        remotes,
-        shared: {
-          react: {
-            requiredVersion: dependencies.react,
-            singleton: true,
-          },
-        },
-        dts: false,
-      }),
+      federation(mfConfig), // ← shared config object
       react(),
     ],
     resolve: {
